@@ -7,7 +7,7 @@ export class AppError extends Error {
     this.name = this.constructor.name;
     this.statusCode = statusCode;
     this.isOperational = isOperational;
-    Error.captureStackTrace(this, this.constructor);
+    (Error as unknown as { captureStackTrace: (t: object, c: object) => void }).captureStackTrace?.(this, this.constructor);
   }
 }
 
