@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap');
+
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN TOKENS
+   HSL channels without hsl() wrapper — Tailwind opacity modifier
+   compatible. Referenced as hsl(var(--token)) in components.
+
+   Dark-first design. The game is always dark-themed.
+   Semantic tokens map to shadcn/ui conventions; game-specific
+   tokens are prefixed --pk- (peacekeepers).
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* --- Semantic (shadcn/ui compatible) --- */
+    --background:         222 84% 4%;       /* #07090d — main canvas bg */
+    --foreground:         214 40% 73%;      /* #b8cfe8 — hi-contrast text */
+
+    --card:               222 32% 7%;       /* #0c1017 — surface panels */
+    --card-foreground:    214 40% 73%;
+
+    --popover:            222 32% 7%;
+    --popover-foreground: 214 40% 73%;
+
+    --primary:            210 100% 62%;     /* #3b9eff — accent blue */
+    --primary-foreground: 222 84% 4%;
+
+    --secondary:          218 37% 10%;      /* #111827 — surface2 */
+    --secondary-foreground: 214 31% 65%;   /* #7a92b0 — base text */
+
+    --muted:              218 37% 10%;
+    --muted-foreground:   214 31% 65%;
+
+    --accent:             210 100% 62%;
+    --accent-foreground:  222 84% 4%;
+
+    --destructive:        349 100% 62%;     /* #ff3b5c — red critical */
+    --destructive-foreground: 210 40% 98%;
+
+    --border:             217 32% 16%;      /* #1c2535 — subtle border */
+    --input:              217 32% 16%;
+    --ring:               210 100% 62%;
+
+    --radius: 0.25rem;
+
+    /* --- Game status semantic --- */
+    --pk-status-nominal:   159 73% 49%;     /* #22d98a — green */
+    --pk-status-degraded:  45 91% 53%;      /* #f5c518 — yellow */
+    --pk-status-critical:  21 100% 60%;     /* #ff7a2f — orange */
+    --pk-status-down:      349 100% 62%;    /* #ff3b5c — red */
+
+    /* --- Node type colors --- */
+    --pk-col-client:       210 100% 62%;    /* #3b9eff */
+    --pk-col-gateway:      262 90% 76%;     /* #a78bfa */
+    --pk-col-bff:          173 61% 56%;     /* #2dd4bf */
+    --pk-col-service:      159 73% 49%;     /* #22d98a */
+    --pk-col-lambda:       45 91% 53%;      /* #f5c518 */
+    --pk-col-db:           21 100% 60%;     /* #ff7a2f */
+    --pk-col-queue:        326 87% 70%;     /* #f472b6 */
+    --pk-col-external:     220 9% 43%;      /* #6b7280 */
+
+    /* --- Surface hierarchy --- */
+    --pk-surface:          222 32% 7%;      /* panels */
+    --pk-surface-2:        218 37% 10%;     /* secondary surface */
+    --pk-border:           217 32% 16%;     /* subtle border */
+    --pk-border-hi:        218 32% 20%;     /* prominent border */
+    --pk-text:             214 31% 65%;     /* base text */
+    --pk-text-hi:          214 40% 73%;     /* high contrast */
+    --pk-text-lo:          214 30% 26%;     /* muted/secondary */
+
+    /* --- Typography --- */
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+    --font-display: 'Syne', system-ui, sans-serif;
+  }
+}
+
+/* ============================================================
+   BASE RESETS + TYPOGRAPHY APPLICATION
+   ============================================================ */
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: hsl(var(--border));
+  }
+
+  html,
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden;
+    height: 100%;
+    margin: 0;
+  }
+
+  #root {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Subtle scanline overlay — applied on body::after */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 3px,
+      rgba(0, 0, 0, 0.04) 3px,
+      rgba(0, 0, 0, 0.04) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* ============================================================
+   ANIMATIONS — matches prototype keyframes
+   ============================================================ */
+
+@layer base {
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 4px 1px currentColor; opacity: 1; }
+    50% { box-shadow: 0 0 8px 3px currentColor; opacity: 0.7; }
+  }
+
+  @keyframes slideIn {
+    from { transform: translateX(20px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes alertPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  @keyframes tensionPulse {
+    0%, 100% { stroke-opacity: 0.9; }
+    50% { stroke-opacity: 0.4; }
+  }
+
+  .animate-blink { animation: blink 0.6s step-end infinite; }
+  .animate-pulse-glow { animation: pulse-glow 0.7s ease-in-out infinite; }
+  .animate-slide-in { animation: slideIn 0.25s ease-out forwards; }
+  .animate-fade-in { animation: fadeIn 0.2s ease-out forwards; }
+  .animate-alert-pulse { animation: alertPulse 1.2s ease-in-out infinite; }
+}
+
+/* ============================================================
+   UTILITY CLASSES — game-specific helpers Tailwind can't express
+   ============================================================ */
+
+@layer utilities {
+  .text-status-nominal   { color: hsl(var(--pk-status-nominal)); }
+  .text-status-degraded  { color: hsl(var(--pk-status-degraded)); }
+  .text-status-critical  { color: hsl(var(--pk-status-critical)); }
+  .text-status-down      { color: hsl(var(--pk-status-down)); }
+
+  .bg-status-nominal     { background-color: hsl(var(--pk-status-nominal) / 0.12); }
+  .bg-status-degraded    { background-color: hsl(var(--pk-status-degraded) / 0.12); }
+  .bg-status-critical    { background-color: hsl(var(--pk-status-critical) / 0.12); }
+  .bg-status-down        { background-color: hsl(var(--pk-status-down) / 0.12); }
+
+  .border-status-nominal  { border-color: hsl(var(--pk-status-nominal)); }
+  .border-status-degraded { border-color: hsl(var(--pk-status-degraded)); }
+  .border-status-critical { border-color: hsl(var(--pk-status-critical)); }
+  .border-status-down     { border-color: hsl(var(--pk-status-down)); }
+
+  .glow-nominal   { box-shadow: 0 0 6px 1px hsl(var(--pk-status-nominal) / 0.5); }
+  .glow-degraded  { box-shadow: 0 0 6px 1px hsl(var(--pk-status-degraded) / 0.5); }
+  .glow-critical  { box-shadow: 0 0 6px 1px hsl(var(--pk-status-critical) / 0.5); }
+  .glow-down      { box-shadow: 0 0 8px 2px hsl(var(--pk-status-down) / 0.6); }
+  .glow-accent    { box-shadow: 0 0 6px 1px hsl(var(--primary) / 0.5); }
+}

@@ -1,0 +1,16 @@
+{
+  "extends": "@peacekeepers/tsconfig/client.json",
+  "compilerOptions": {
+    "paths": {
+      "@peacekeepers/types": ["../../packages/types/src/index.ts"],
+      "@peacekeepers/util": ["../../packages/util/src/index.ts"],
+      "@peacekeepers/topology": ["../../packages/topology/src/index.ts"]
+    }
+  },
+  "include": [
+    "src",
+    "../../packages/types/src",
+    "../../packages/util/src",
+    "../../packages/topology/src"
+  ]
+}
